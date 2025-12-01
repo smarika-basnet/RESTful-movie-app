@@ -1,0 +1,331 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff0099;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e00087;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    color: #ff0099;
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+    padding: 15px;
+    background-color: #111;
+    border-radius: 8px;
+    border: 2px solid #ff0099;
+    box-shadow: 0 0 15px rgba(255, 0, 153, 0.2);
+}
+
+h2 {
+    color: #ff0099;
+    margin: 25px 0 15px;
+    font-size: 1.8rem;
+}
+
+h3 {
+    color: #ff66c4;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+/* Add Movie Form */
+#add-movie-form {
+    background-color: #111;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #333;
+    box-shadow: 0 0 10px rgba(255, 0, 153, 0.1);
+}
+
+#add-movie-form input {
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 100%;
+    background-color: #1a1a1a;
+    color: white;
+    transition: border-color 0.3s;
+}
+
+#add-movie-form input:focus {
+    outline: none;
+    border-color: #ff0099;
+    background-color: #222;
+    box-shadow: 0 0 8px rgba(255, 0, 153, 0.2);
+}
+
+#add-movie-form button {
+    background-color: #ff0099;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.3s;
+    margin-top: 5px;
+}
+
+#add-movie-form button:hover {
+    background-color: #e00087;
+}
+
+/* Divider */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ff0099, transparent);
+    margin: 30px 0;
+}
+
+/* Search Input */
+#search-input {
+    padding: 14px;
+    border: 2px solid #ff0099;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 25px;
+    background-color: #1a1a1a;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 0, 153, 0.1);
+}
+
+#search-input:focus {
+    outline: none;
+    background-color: #222;
+    box-shadow: 0 0 15px rgba(255, 0, 153, 0.2);
+}
+
+#search-input::placeholder {
+    color: #888;
+}
+
+/* Movie List Container */
+#movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Movie Item */
+.movie-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    background-color: #111;
+    border-radius: 8px;
+    border-left: 4px solid #ff0099;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(255, 0, 153, 0.1);
+}
+
+.movie-item:hover {
+    background-color: #1a1a1a;
+    transform: translateX(5px);
+}
+
+/* Movie Info */
+.movie-info {
+    font-size: 17px;
+    color: #f0f0f0;
+    flex-grow: 1;
+}
+
+/* Movie Actions */
+.movie-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background-color: #333;
+    color: white;
+}
+
+.btn.secondary:hover {
+    background-color: #444;
+    box-shadow: 0 4px 8px rgba(255, 0, 153, 0.2);
+}
+
+.btn.danger {
+    background-color: #cc0066;
+    color: white;
+}
+
+.btn.danger:hover {
+    background-color: #b3005c;
+    box-shadow: 0 4px 8px rgba(255, 0, 153, 0.3);
+}
+
+/* Empty State */
+.empty-message {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #888;
+    background-color: #111;
+    border-radius: 8px;
+    border: 1px dashed #333;
+    box-shadow: 0 0 10px rgba(255, 0, 153, 0.05);
+}
+
+/* Required field indicator */
+#add-movie-form input:required {
+    border-left: 3px solid #ff0099;
+}
+
+/* Validation messages */
+#add-movie-form input:invalid {
+    border-color: #ff3366;
+}
+
+/* Loading animation */
+@keyframes loadingPulse {
+    0%, 100% { 
+        opacity: 1;
+        background-color: #111;
+    }
+    50% { 
+        opacity: 0.7;
+        background-color: #1a1a1a;
+    }
+}
+
+.loading {
+    animation: loadingPulse 1.5s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        padding: 12px;
+    }
+    
+    .movie-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .movie-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .btn {
+        width: 48%;
+        padding: 10px;
+    }
+    
+    #add-movie-form {
+        padding: 20px;
+    }
+}
+
+/* Small screen adjustments */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .movie-info {
+        font-size: 16px;
+    }
+    
+    .btn {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+#add-movie-form input:focus,
+#search-input:focus {
+    outline: 2px solid #ff66c4;
+    outline-offset: 2px;
+}
+
+#add-movie-form:disabled,
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Selection color */
+::selection {
+    background-color: #ff0099;
+    color: white;
+}
+
+::-moz-selection {
+    background-color: #ff0099;
+    color: white;
+}

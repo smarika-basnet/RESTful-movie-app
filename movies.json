@@ -1,0 +1,28 @@
+{
+  "movies": [
+    {
+      "id": "1",
+      "title": "rawan",
+      "year": 2005,
+      "genre": "Sci-Fi"
+    },
+    {
+      "id": "2",
+      "title": "Pulp Fiction",
+      "genre": "Crime",
+      "year": 1994
+    },
+    {
+      "id": "3",
+      "title": "Dune",
+      "genre": "Sci-Fi",
+      "year": 2021
+    },
+    {
+      "id": "af2d",
+      "title": "djdjdj",
+      "year": 2004,
+      "genre": "comedy"
+    }
+  ]
+}
